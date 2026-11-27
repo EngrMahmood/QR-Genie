@@ -76,6 +76,7 @@
     <string name="settings_about_section">关于</string>
     <string name="settings_version_label">版本</string>
     <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_privacy_options">隐私选项</string>
     <string name="settings_rate_app">给 QR Genie 评分</string>
     <string name="settings_label">设置</string>
     <string name="search_history_hint">搜索历史记录</string>

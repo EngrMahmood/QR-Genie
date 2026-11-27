@@ -76,6 +76,7 @@
     <string name="settings_about_section">সম্পর্কে</string>
     <string name="settings_version_label">সংস্করণ</string>
     <string name="settings_privacy_policy">প্রাইভেসি পলিসি</string>
+    <string name="settings_privacy_options">গোপনীয়তার বিকল্প</string>
     <string name="settings_rate_app">QR Genie রেট করুন</string>
     <string name="settings_label">সেটিংস</string>
     <string name="search_history_hint">ইতিহাস অনুসন্ধান করুন</string>

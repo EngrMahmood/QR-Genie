@@ -76,6 +76,7 @@
     <string name="settings_about_section">Uber</string>
     <string name="settings_version_label">Version</string>
     <string name="settings_privacy_policy">Datenschutzerklarung</string>
+    <string name="settings_privacy_options">Datenschutzoptionen</string>
     <string name="settings_rate_app">QR Genie bewerten</string>
     <string name="settings_label">Einstellungen</string>
     <string name="search_history_hint">Verlauf durchsuchen</string>

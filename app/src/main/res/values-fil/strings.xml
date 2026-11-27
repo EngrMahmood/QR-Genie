@@ -62,6 +62,7 @@
     <string name="settings_about_section">Tungkol</string>
     <string name="settings_version_label">Bersyon</string>
     <string name="settings_privacy_policy">Patakaran sa privacy</string>
+    <string name="settings_privacy_options">Mga opsyon sa privacy</string>
     <string name="settings_rate_app">I-rate ang QR Genie</string>
     <string name="settings_label">Mga Setting</string>
     <string name="flash_label">Flash</string>

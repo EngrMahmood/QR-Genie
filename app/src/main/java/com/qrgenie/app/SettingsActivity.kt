@@ -79,6 +79,7 @@ fun SettingsScreen() {
     val context = LocalContext.current
     var currentLocaleTag by remember { mutableStateOf(AppLanguageManager.getCurrentLanguageTag()) }
     var currentThemeMode by remember { mutableStateOf(ThemeManager.getCurrentMode()) }
+    val showPrivacyOptions = remember(context) { AdsManager.isPrivacyOptionsRequired(context) }
 
     val appVersion = remember(context) {
         try {
@@ -200,6 +201,21 @@ fun SettingsScreen() {
                 ) {
                     Text(stringResource(R.string.settings_privacy_policy), style = MaterialTheme.typography.bodyLarge)
                     Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.outline)
+                }
+                if (showPrivacyOptions) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .selectable(selected = false, onClick = {
+                                (context as? ComponentActivity)?.let { AdsManager.showPrivacyOptions(it) }
+                            })
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(stringResource(R.string.settings_privacy_options), style = MaterialTheme.typography.bodyLarge)
+                        Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = MaterialTheme.colorScheme.outline)
+                    }
                 }
                 Row(
                     modifier = Modifier

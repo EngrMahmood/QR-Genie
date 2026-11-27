@@ -18,7 +18,7 @@ android {
         // Bump versionCode when publishing new bundles and update versionName accordingly.
         // Increment versionCode and versionName for Play Store update
         // Bump when publishing new bundles and update versionName accordingly.
-        versionCode = 12 // bumped for Play release
+        versionCode = 13 // bumped for Play release
         versionName = "1.0.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

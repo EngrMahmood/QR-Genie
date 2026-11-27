@@ -76,6 +76,7 @@
     <string name="settings_about_section">درباره</string>
     <string name="settings_version_label">نسخه</string>
     <string name="settings_privacy_policy">سیاست حریم خصوصی</string>
+    <string name="settings_privacy_options">گزینه‌های حریم خصوصی</string>
     <string name="settings_rate_app">امتیاز به QR Genie</string>
     <string name="settings_label">تنظیمات</string>
     <string name="search_history_hint">جستجو در تاریخچه</string>

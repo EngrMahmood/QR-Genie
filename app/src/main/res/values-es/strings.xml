@@ -76,6 +76,7 @@
     <string name="settings_about_section">Acerca de</string>
     <string name="settings_version_label">Versión</string>
     <string name="settings_privacy_policy">Política de privacidad</string>
+    <string name="settings_privacy_options">Opciones de privacidad</string>
     <string name="settings_rate_app">Calificar QR Genie</string>
     <string name="settings_label">Ajustes</string>
     <string name="search_history_hint">Buscar en el historial</string>

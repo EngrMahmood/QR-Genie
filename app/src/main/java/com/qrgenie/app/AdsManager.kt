@@ -68,6 +68,22 @@ object AdsManager {
         )
     }
 
+    /** True where users must be able to change their consent choice (e.g. EEA, UK, Switzerland). */
+    fun isPrivacyOptionsRequired(context: Context): Boolean =
+        UserMessagingPlatform.getConsentInformation(context).privacyOptionsRequirementStatus ==
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { formError ->
+            if (formError != null) {
+                Log.d(TAG, "Privacy options form error: ${formError.message}")
+            }
+            if (UserMessagingPlatform.getConsentInformation(activity).canRequestAds()) {
+                startMobileAds(activity)
+            }
+        }
+    }
+
     private fun startMobileAds(context: Context) {
         MobileAds.initialize(context) {
             loadInterstitial(context)

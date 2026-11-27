@@ -64,6 +64,7 @@
     <string name="settings_about_section">About</string>
     <string name="settings_version_label">Version</string>
     <string name="settings_privacy_policy">Privacy policy</string>
+    <string name="settings_privacy_options">Privacy options</string>
     <string name="settings_rate_app">Rate QR Genie</string>
     <string name="settings_label">Settings</string>
     <string name="flash_label">Flash</string>

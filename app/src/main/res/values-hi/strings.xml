@@ -76,6 +76,7 @@
     <string name="settings_about_section">ऐप के बारे में</string>
     <string name="settings_version_label">वर्शन</string>
     <string name="settings_privacy_policy">प्राइवेसी पॉलिसी</string>
+    <string name="settings_privacy_options">निजता विकल्प</string>
     <string name="settings_rate_app">QR Genie को रेट करें</string>
     <string name="settings_label">सेटिंग्स</string>
     <string name="search_history_hint">इतिहास खोजें</string>
