@@ -652,9 +652,10 @@ fun GenerateScreen() {
 
                 Spacer(modifier = Modifier.height(32.dp))
 
-                Row(
+                // Stacked so the full labels fit in every language
+                Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     // Save to Gallery Button
                     val saveLabel = stringResource(R.string.save_to_gallery)
@@ -669,7 +670,7 @@ fun GenerateScreen() {
                                 Toast.makeText(context, if (ok) savedToGalleryMsg else saveFailedMsg, Toast.LENGTH_SHORT).show()
                             }
                         },
-                        modifier = Modifier.weight(1f).height(56.dp),
+                        modifier = Modifier.fillMaxWidth().height(56.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.1f)),
                         border = BorderStroke(2.dp, MaterialTheme.colorScheme.secondary)
@@ -694,7 +695,7 @@ fun GenerateScreen() {
                                 context.startActivity(Intent.createChooser(shareIntent, shareImageText))
                             }
                         },
-                        modifier = Modifier.weight(1f).height(56.dp),
+                        modifier = Modifier.fillMaxWidth().height(56.dp),
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
                     ) {

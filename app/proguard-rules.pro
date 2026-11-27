@@ -20,9 +20,12 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
-# Keep rules for libraries used (ML Kit, Play Core, ZXing, CameraX, Firebase)
--keep class com.google.mlkit.** { *; }
--keep class com.google.android.gms.** { *; }
--keep class com.google.zxing.** { *; }
--keep class androidx.camera.** { *; }
--keep class com.google.firebase.messaging.** { *; }
+# ML Kit, Play services, CameraX and Firebase ship their own consumer keep rules, and
+# ZXing needs none. Do not add package-wide "-keep class x.** { *; }" rules: they stop
+# R8 from shrinking, optimizing and obfuscating (Play Console "DEX code optimization").
+
+# NativeShim's JNI symbol (native_shim.cpp) depends on the class and method names.
+-keep class com.qrgenie.app.NativeShim { native <methods>; }
+
+# Move obfuscated classes into the root package for a smaller DEX.
+-repackageclasses

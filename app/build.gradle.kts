@@ -7,6 +7,8 @@ plugins {
 android {
     namespace = "com.qrgenie.app"
     compileSdk = 36
+    // Pinned NDK; r28 builds 16 KB-aligned native libraries by default.
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "com.qrgenie.app"
@@ -16,8 +18,8 @@ android {
         // Bump versionCode when publishing new bundles and update versionName accordingly.
         // Increment versionCode and versionName for Play Store update
         // Bump when publishing new bundles and update versionName accordingly.
-        versionCode = 11 // bumped for Play release
-        versionName = "1.0.9"
+        versionCode = 12 // bumped for Play release
+        versionName = "1.0.10"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
