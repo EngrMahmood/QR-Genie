@@ -16,8 +16,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material3.CardDefaults
@@ -109,7 +109,7 @@ fun SettingsScreen() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.back_label), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back_label), tint = Color.White)
                     }
                     Text(
                         stringResource(R.string.settings_title),
@@ -135,15 +135,15 @@ fun SettingsScreen() {
             SettingsSection(title = stringResource(R.string.settings_theme_section)) {
                 ThemeOptionRow(ThemeMode.SYSTEM, stringResource(R.string.theme_system), currentThemeMode) {
                     currentThemeMode = it
-                    ThemeManager.applyMode(it)
+                    ThemeManager.selectMode(context, it)
                 }
                 ThemeOptionRow(ThemeMode.LIGHT, stringResource(R.string.theme_light), currentThemeMode) {
                     currentThemeMode = it
-                    ThemeManager.applyMode(it)
+                    ThemeManager.selectMode(context, it)
                 }
                 ThemeOptionRow(ThemeMode.DARK, stringResource(R.string.theme_dark), currentThemeMode) {
                     currentThemeMode = it
-                    ThemeManager.applyMode(it)
+                    ThemeManager.selectMode(context, it)
                 }
             }
 

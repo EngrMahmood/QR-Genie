@@ -92,5 +92,29 @@
     <string name="account_details_copied">تم نسخ بيانات الحساب</string>
     <string name="binary_content_title">محتوى غير قابل للقراءة</string>
     <string name="binary_content_message">يحتوي رمز QR هذا على بيانات لا يمكن عرضها كنص.</string>
+    <string name="email_address_label">عنوان البريد الإلكتروني</string>
+    <string name="email_body_label">الرسالة (اختياري)</string>
+    <string name="email_subject_label">الموضوع (اختياري)</string>
+    <string name="event_datetime_hint">YYYYMMDDTHHmmss</string>
+    <string name="event_end_label">تاريخ/وقت الانتهاء (اختياري)</string>
+    <string name="event_location_label">الموقع (اختياري)</string>
+    <string name="event_start_label">تاريخ/وقت البدء</string>
+    <string name="event_title_label">عنوان الحدث</string>
+    <string name="favorites_label">المفضلة</string>
+    <string name="generate_placeholder_subtitle">املأ التفاصيل أعلاه ثم اضغط على زر الإنشاء</string>
+    <string name="generate_placeholder_title">سيظهر رمز QR هنا</string>
+    <string name="location_lat_label">خط العرض</string>
+    <string name="location_lng_label">خط الطول</string>
+    <string name="paste_label">لصق</string>
+    <string name="qr_color_label">لون رمز QR</string>
+    <string name="qr_type_email">بريد إلكتروني</string>
+    <string name="qr_type_event">حدث</string>
+    <string name="qr_type_location">موقع</string>
+    <string name="qr_type_sms">رسالة SMS</string>
+    <string name="save_to_gallery">حفظ في المعرض</string>
+    <string name="save_to_gallery_failed">تعذّر حفظ الصورة</string>
+    <string name="saved_to_gallery_toast">تم الحفظ في المعرض</string>
+    <string name="sms_message_label">الرسالة (اختياري)</string>
+    <string name="storage_permission_required">يلزم إذن التخزين لحفظ الصور</string>
 </resources>
 

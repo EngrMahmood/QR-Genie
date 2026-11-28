@@ -92,5 +92,29 @@
     <string name="account_details_copied">账户信息已复制</string>
     <string name="binary_content_title">无法读取的文本</string>
     <string name="binary_content_message">此二维码包含无法以文本形式显示的数据。</string>
+    <string name="email_address_label">电子邮件地址</string>
+    <string name="email_body_label">邮件内容（选填）</string>
+    <string name="email_subject_label">主题（选填）</string>
+    <string name="event_datetime_hint">YYYYMMDDTHHmmss</string>
+    <string name="event_end_label">结束日期/时间（选填）</string>
+    <string name="event_location_label">地点（选填）</string>
+    <string name="event_start_label">开始日期/时间</string>
+    <string name="event_title_label">活动标题</string>
+    <string name="favorites_label">收藏</string>
+    <string name="generate_placeholder_subtitle">填写上方信息，然后点按生成按钮</string>
+    <string name="generate_placeholder_title">二维码将显示在这里</string>
+    <string name="location_lat_label">纬度</string>
+    <string name="location_lng_label">经度</string>
+    <string name="paste_label">粘贴</string>
+    <string name="qr_color_label">二维码颜色</string>
+    <string name="qr_type_email">电子邮件</string>
+    <string name="qr_type_event">活动</string>
+    <string name="qr_type_location">位置</string>
+    <string name="qr_type_sms">短信</string>
+    <string name="save_to_gallery">保存到相册</string>
+    <string name="save_to_gallery_failed">无法保存图片</string>
+    <string name="saved_to_gallery_toast">已保存到相册</string>
+    <string name="sms_message_label">短信内容（选填）</string>
+    <string name="storage_permission_required">保存图片需要存储权限</string>
 </resources>
 

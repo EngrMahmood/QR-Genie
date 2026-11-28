@@ -39,6 +39,6 @@ if (-not $cert.Contains($expectedSha1)) {
     Write-Host 'WRONG KEY: this bundle is not signed with the 1.0.9 upload certificate. Do not upload it.'
     exit 1
 }
-$out = Join-Path $root 'app\release\app-release_1.0.10.aab'
+$out = Join-Path $root 'app\release\app-release_1.0.11.aab'
 Copy-Item -LiteralPath $aab -Destination $out -Force
 Write-Host "SIGNED AND VERIFIED: $out"

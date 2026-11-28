@@ -240,10 +240,10 @@ class MainActivity : LocalizedComponentActivity() {
                                     text = stringResource(R.string.home_tagline),
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         color = Color.White.copy(alpha = 0.6f),
-                                        letterSpacing = 1.5.sp,
+                                        letterSpacing = 0.5.sp,
                                         fontWeight = FontWeight.Bold
                                     ),
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                                 )
                             }

@@ -26,8 +26,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.FlashOff
 import androidx.compose.material.icons.filled.FlashOn
 import androidx.compose.material.icons.filled.FlipCameraAndroid
@@ -252,7 +252,7 @@ fun CameraScanScreen(executor: ExecutorService, onQRCodeDetected: (String) -> Un
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { (context as? ComponentActivity)?.finish() }) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.back_label), tint = Color.White)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back_label), tint = Color.White)
                     }
                     Text(
                         stringResource(R.string.scan_magic_qr),
@@ -346,9 +346,12 @@ fun ScannerOverlay() {
     Canvas(modifier = Modifier.fillMaxSize()) {
         val width = size.width
         val height = size.height
-        val rectSize = width * 0.7f
+        // In landscape the height is the limit, and the bottom controls need their own space
+        val isLandscape = width > height
+        val frameAreaHeight = if (isLandscape) height - 130.dp.toPx() else height
+        val rectSize = if (isLandscape) frameAreaHeight * 0.85f else width * 0.7f
         val left = (width - rectSize) / 2
-        val top = (height - rectSize) / 2
+        val top = (frameAreaHeight - rectSize) / 2
 
         // 1. Draw Focus Rectangle
         drawRoundRect(

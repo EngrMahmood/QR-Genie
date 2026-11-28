@@ -92,5 +92,29 @@
     <string name="account_details_copied">اطلاعات حساب کپی شد</string>
     <string name="binary_content_title">متن قابل خوانده نیست</string>
     <string name="binary_content_message">این کد QR داده‌ای دارد که نمی‌توان آن را به‌صورت متن نشان داد.</string>
+    <string name="email_address_label">نشانی ایمیل</string>
+    <string name="email_body_label">پیام (اختیاری)</string>
+    <string name="email_subject_label">موضوع (اختیاری)</string>
+    <string name="event_datetime_hint">YYYYMMDDTHHmmss</string>
+    <string name="event_end_label">تاریخ/ساعت پایان (اختیاری)</string>
+    <string name="event_location_label">مکان (اختیاری)</string>
+    <string name="event_start_label">تاریخ/ساعت شروع</string>
+    <string name="event_title_label">عنوان رویداد</string>
+    <string name="favorites_label">موارد دلخواه</string>
+    <string name="generate_placeholder_subtitle">اطلاعات بالا را وارد کنید و دکمه ساخت را بزنید</string>
+    <string name="generate_placeholder_title">کد QR شما اینجا نمایش داده می‌شود</string>
+    <string name="location_lat_label">عرض جغرافیایی</string>
+    <string name="location_lng_label">طول جغرافیایی</string>
+    <string name="paste_label">جای‌گذاری</string>
+    <string name="qr_color_label">رنگ QR</string>
+    <string name="qr_type_email">ایمیل</string>
+    <string name="qr_type_event">رویداد</string>
+    <string name="qr_type_location">موقعیت مکانی</string>
+    <string name="qr_type_sms">پیامک</string>
+    <string name="save_to_gallery">ذخیره در گالری</string>
+    <string name="save_to_gallery_failed">تصویر ذخیره نشد</string>
+    <string name="saved_to_gallery_toast">در گالری ذخیره شد</string>
+    <string name="sms_message_label">پیام (اختیاری)</string>
+    <string name="storage_permission_required">برای ذخیره تصاویر، مجوز حافظه لازم است</string>
 </resources>
 

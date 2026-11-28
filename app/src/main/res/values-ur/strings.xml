@@ -92,5 +92,29 @@
     <string name="account_details_copied">اکاؤنٹ کی تفصیلات کاپی ہو گئیں</string>
     <string name="binary_content_title">پڑھنے کے قابل متن نہیں</string>
     <string name="binary_content_message">اس QR کوڈ میں ایسا ڈیٹا ہے جسے متن کی صورت میں نہیں دکھایا جا سکتا۔</string>
+    <string name="email_address_label">ای میل ایڈریس</string>
+    <string name="email_body_label">پیغام (اختیاری)</string>
+    <string name="email_subject_label">موضوع (اختیاری)</string>
+    <string name="event_datetime_hint">YYYYMMDDTHHmmss</string>
+    <string name="event_end_label">اختتامی تاریخ/وقت (اختیاری)</string>
+    <string name="event_location_label">مقام (اختیاری)</string>
+    <string name="event_start_label">آغاز کی تاریخ/وقت</string>
+    <string name="event_title_label">ایونٹ کا عنوان</string>
+    <string name="favorites_label">پسندیدہ</string>
+    <string name="generate_placeholder_subtitle">اوپر تفصیلات بھریں اور بنانے کا بٹن دبائیں</string>
+    <string name="generate_placeholder_title">آپ کا QR یہاں نظر آئے گا</string>
+    <string name="location_lat_label">عرض بلد</string>
+    <string name="location_lng_label">طول بلد</string>
+    <string name="paste_label">پیسٹ کریں</string>
+    <string name="qr_color_label">QR کا رنگ</string>
+    <string name="qr_type_email">ای میل</string>
+    <string name="qr_type_event">ایونٹ</string>
+    <string name="qr_type_location">لوکیشن</string>
+    <string name="qr_type_sms">SMS</string>
+    <string name="save_to_gallery">گیلری میں محفوظ کریں</string>
+    <string name="save_to_gallery_failed">تصویر محفوظ نہیں ہو سکی</string>
+    <string name="saved_to_gallery_toast">گیلری میں محفوظ ہو گئی</string>
+    <string name="sms_message_label">پیغام (اختیاری)</string>
+    <string name="storage_permission_required">تصاویر محفوظ کرنے کے لیے اسٹوریج کی اجازت درکار ہے</string>
 </resources>
 

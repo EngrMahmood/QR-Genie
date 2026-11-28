@@ -92,5 +92,29 @@
     <string name="account_details_copied">অ্যাকাউন্টের বিবরণ কপি করা হয়েছে</string>
     <string name="binary_content_title">পড়ার উপযোগী নয়</string>
     <string name="binary_content_message">এই QR কোডে এমন ডেটা রয়েছে যা টেক্সট হিসেবে দেখানো সম্ভব নয়।</string>
+    <string name="email_address_label">ইমেল ঠিকানা</string>
+    <string name="email_body_label">বার্তা (ঐচ্ছিক)</string>
+    <string name="email_subject_label">বিষয় (ঐচ্ছিক)</string>
+    <string name="event_datetime_hint">YYYYMMDDTHHmmss</string>
+    <string name="event_end_label">শেষের তারিখ/সময় (ঐচ্ছিক)</string>
+    <string name="event_location_label">স্থান (ঐচ্ছিক)</string>
+    <string name="event_start_label">শুরুর তারিখ/সময়</string>
+    <string name="event_title_label">ইভেন্টের শিরোনাম</string>
+    <string name="favorites_label">পছন্দের তালিকা</string>
+    <string name="generate_placeholder_subtitle">উপরের তথ্য পূরণ করে তৈরি করার বোতামে চাপুন</string>
+    <string name="generate_placeholder_title">আপনার QR এখানে দেখা যাবে</string>
+    <string name="location_lat_label">অক্ষাংশ</string>
+    <string name="location_lng_label">দ্রাঘিমাংশ</string>
+    <string name="paste_label">পেস্ট করুন</string>
+    <string name="qr_color_label">QR রঙ</string>
+    <string name="qr_type_email">ইমেল</string>
+    <string name="qr_type_event">ইভেন্ট</string>
+    <string name="qr_type_location">অবস্থান</string>
+    <string name="qr_type_sms">SMS</string>
+    <string name="save_to_gallery">গ্যালারিতে সেভ করুন</string>
+    <string name="save_to_gallery_failed">ছবি সেভ করা যায়নি</string>
+    <string name="saved_to_gallery_toast">গ্যালারিতে সেভ হয়েছে</string>
+    <string name="sms_message_label">বার্তা (ঐচ্ছিক)</string>
+    <string name="storage_permission_required">ছবি সেভ করতে স্টোরেজ অনুমতি প্রয়োজন</string>
 </resources>
 
