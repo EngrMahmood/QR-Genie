@@ -86,7 +86,7 @@
     <string name="bank_name_label">Pangalan ng bangko</string>
     <string name="bank_account_title_label">Pangalan ng account</string>
     <string name="bank_account_number_label">Numero ng account</string>
-    <string name="bank_iban_label">IBAN / branch code (opsyonal)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">Bank account</string>
     <string name="copy_account_details">Kopyahin ang detalye ng account</string>
     <string name="account_details_copied">Nakopya ang detalye ng account</string>
@@ -116,4 +116,26 @@
     <string name="saved_to_gallery_toast">Na-save sa gallery</string>
     <string name="sms_message_label">Mensahe (opsyonal)</string>
     <string name="storage_permission_required">Kailangan ang pahintulot sa storage para mag-save ng mga larawan</string>
+    <string name="bank_amount_label">Halaga sa PKR (opsyonal)</string>
+    <string name="bank_purpose_label">Layunin (opsyonal)</string>
+    <string name="bank_invalid_iban">Maglagay ng wastong IBAN ng Pakistan (24 character, nagsisimula sa PK)</string>
+    <string name="bank_invalid_amount">Maglagay ng wastong halaga, halimbawa 1500 o 1500.50</string>
+    <string name="qr_type_link">Link</string>
+    <string name="link_label">Link ng website</string>
+    <string name="link_invalid">Maglagay ng wastong address ng website, halimbawa example.com</string>
+    <string name="bank_region_pk">Pakistan (Raast)</string>
+    <string name="bank_region_eu">Europa (SEPA)</string>
+    <string name="bank_region_in">India (UPI)</string>
+    <string name="bank_payee_label">Pangalan ng tatanggap</string>
+    <string name="bank_bic_label">BIC (opsyonal)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">UPI ID</string>
+    <string name="bank_amount_eur_label">Halaga sa EUR (opsyonal)</string>
+    <string name="bank_amount_inr_label">Halaga sa INR (opsyonal)</string>
+    <string name="bank_amount_short">Halaga</string>
+    <string name="bank_purpose_short">Layunin</string>
+    <string name="bank_invalid_iban_any">Maglagay ng wastong IBAN</string>
+    <string name="bank_invalid_upi">Maglagay ng wastong UPI ID, halimbawa name@bank</string>
+    <string name="bank_invalid_payee">Ilagay ang pangalan ng taong o negosyong tatanggap ng pera</string>
+    <string name="bank_invalid_bic">Ang BIC ay dapat 8 o 11 letra o numero</string>
 </resources>

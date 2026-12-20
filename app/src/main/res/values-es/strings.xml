@@ -86,7 +86,7 @@
     <string name="bank_name_label">Nombre del banco</string>
     <string name="bank_account_title_label">Titular de la cuenta</string>
     <string name="bank_account_number_label">Número de cuenta</string>
-    <string name="bank_iban_label">IBAN / código de sucursal (opcional)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">Cuenta bancaria</string>
     <string name="copy_account_details">Copiar datos de la cuenta</string>
     <string name="account_details_copied">Datos de la cuenta copiados</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">Guardado en la galería</string>
     <string name="sms_message_label">Mensaje (opcional)</string>
     <string name="storage_permission_required">Se necesita permiso de almacenamiento para guardar imágenes</string>
+    <string name="bank_amount_label">Monto en PKR (opcional)</string>
+    <string name="bank_purpose_label">Concepto (opcional)</string>
+    <string name="bank_invalid_iban">Ingrese un IBAN paquistaní válido (24 caracteres, empieza con PK)</string>
+    <string name="bank_invalid_amount">Ingrese un monto válido, por ejemplo 1500 o 1500.50</string>
+    <string name="qr_type_link">Enlace</string>
+    <string name="link_label">Enlace del sitio web</string>
+    <string name="link_invalid">Ingrese una dirección web válida, por ejemplo example.com</string>
+    <string name="bank_region_pk">Pakistán (Raast)</string>
+    <string name="bank_region_eu">Europa (SEPA)</string>
+    <string name="bank_region_in">India (UPI)</string>
+    <string name="bank_payee_label">Nombre del beneficiario</string>
+    <string name="bank_bic_label">BIC (opcional)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">ID de UPI</string>
+    <string name="bank_amount_eur_label">Monto en EUR (opcional)</string>
+    <string name="bank_amount_inr_label">Monto en INR (opcional)</string>
+    <string name="bank_amount_short">Monto</string>
+    <string name="bank_purpose_short">Concepto</string>
+    <string name="bank_invalid_iban_any">Ingrese un IBAN válido</string>
+    <string name="bank_invalid_upi">Ingrese un ID de UPI válido, por ejemplo name@bank</string>
+    <string name="bank_invalid_payee">Ingrese el nombre de la persona o empresa que recibe el dinero</string>
+    <string name="bank_invalid_bic">El BIC debe tener 8 u 11 letras o dígitos</string>
 </resources>
 

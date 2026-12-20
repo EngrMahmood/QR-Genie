@@ -1,6 +1,5 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 }
 
@@ -18,8 +17,8 @@ android {
         // Bump versionCode when publishing new bundles and update versionName accordingly.
         // Increment versionCode and versionName for Play Store update
         // Bump when publishing new bundles and update versionName accordingly.
-        versionCode = 14 // bumped for Play release
-        versionName = "1.0.11"
+        versionCode = 15 // bumped for Play release
+        versionName = "1.0.12"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -73,17 +72,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    kotlinOptions {
-        jvmTarget = "11"
-    }
-
     buildFeatures {
         compose = true
     }
 
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.6.0"
-    }
     // Ensure we can add a small native shim and exclude offending vendor .so files
     externalNativeBuild {
         cmake {
@@ -96,6 +88,8 @@ android {
     // Use glob patterns that are compatible with the Android Gradle Plugin incremental packager.
     packaging {
         jniLibs {
+            // Same behaviour as the old android:extractNativeLibs="true" manifest attribute
+            useLegacyPackaging = true
             // Use recursive globbing to match any ABI folder (e.g. arm64-v8a, armeabi-v7a)
             excludes += listOf(
                 "**/libimage_processing_util_jni.so",
@@ -174,13 +168,15 @@ dependencies {
 
 // Prepare native assets (copy offending .so from Gradle cache into app assets) before build
 tasks.register("prepareNativeAssets") {
+    val scriptPath = "${project.rootDir.path.replace('\\', '/')}/tools/move_native_to_assets.py"
+    val moduleDir = project.projectDir.path
     doLast {
         try {
-            exec {
-                // Run the helper script in tools/ to locate the vendor .so files in the Gradle cache
-                // and copy them into app/src/main/assets/native/<abi>/
-                commandLine("python", "${project.rootDir.path.replace('\\','/')}/tools/move_native_to_assets.py", project.projectDir.path)
-            }
+            // Run the helper script in tools/ to locate the vendor .so files in the Gradle cache
+            // and copy them into app/src/main/assets/native/<abi>/
+            val process = ProcessBuilder("python", scriptPath, moduleDir).redirectErrorStream(true).start()
+            process.inputStream.bufferedReader().forEachLine { logger.info(it) }
+            process.waitFor()
         } catch (e: Exception) {
             logger.warn("prepareNativeAssets failed: ${'$'}e")
         }

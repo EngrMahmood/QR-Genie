@@ -86,7 +86,7 @@
     <string name="bank_name_label">银行名称</string>
     <string name="bank_account_title_label">账户名</string>
     <string name="bank_account_number_label">账号</string>
-    <string name="bank_iban_label">IBAN / 支行代码（选填）</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">银行账户</string>
     <string name="copy_account_details">复制账户信息</string>
     <string name="account_details_copied">账户信息已复制</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">已保存到相册</string>
     <string name="sms_message_label">短信内容（选填）</string>
     <string name="storage_permission_required">保存图片需要存储权限</string>
+    <string name="bank_amount_label">金额（巴基斯坦卢比，选填）</string>
+    <string name="bank_purpose_label">用途（选填）</string>
+    <string name="bank_invalid_iban">请输入有效的巴基斯坦 IBAN（24 位，以 PK 开头）</string>
+    <string name="bank_invalid_amount">请输入有效金额，例如 1500 或 1500.50</string>
+    <string name="qr_type_link">链接</string>
+    <string name="link_label">网站链接</string>
+    <string name="link_invalid">请输入有效的网址，例如 example.com</string>
+    <string name="bank_region_pk">巴基斯坦（Raast）</string>
+    <string name="bank_region_eu">欧洲（SEPA）</string>
+    <string name="bank_region_in">印度（UPI）</string>
+    <string name="bank_payee_label">收款人姓名</string>
+    <string name="bank_bic_label">BIC（选填）</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">UPI ID</string>
+    <string name="bank_amount_eur_label">欧元金额（选填）</string>
+    <string name="bank_amount_inr_label">印度卢比金额（选填）</string>
+    <string name="bank_amount_short">金额</string>
+    <string name="bank_purpose_short">用途</string>
+    <string name="bank_invalid_iban_any">请输入有效的 IBAN</string>
+    <string name="bank_invalid_upi">请输入有效的 UPI ID，例如 name@bank</string>
+    <string name="bank_invalid_payee">请输入收款人或收款企业的名称</string>
+    <string name="bank_invalid_bic">BIC 必须为 8 位或 11 位字母或数字</string>
 </resources>
 

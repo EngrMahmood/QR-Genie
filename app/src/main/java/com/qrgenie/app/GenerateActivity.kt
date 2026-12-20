@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Event
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.QrCode2
@@ -73,7 +74,9 @@ class GenerateActivity : LocalizedComponentActivity() {
     }
 }
 
-private enum class GenerateType { TEXT, WIFI, CONTACT, BANK, EMAIL, SMS, LOCATION, EVENT }
+private enum class BankRegion { PAKISTAN, EUROPE, INDIA }
+
+private enum class GenerateType { TEXT, LINK, WIFI, CONTACT, BANK, EMAIL, SMS, LOCATION, EVENT }
 
 private fun escapeWifiField(value: String): String =
     value.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace(":", "\\:")
@@ -93,6 +96,7 @@ private val QR_COLOR_SWATCHES = listOf(
 @Composable
 fun GenerateScreen() {
     var text by rememberSaveable { mutableStateOf("") }
+    var linkUrl by rememberSaveable { mutableStateOf("") }
     var selectedType by rememberSaveable { mutableStateOf(GenerateType.TEXT) }
     var wifiSsid by rememberSaveable { mutableStateOf("") }
     var wifiPassword by rememberSaveable { mutableStateOf("") }
@@ -100,10 +104,14 @@ fun GenerateScreen() {
     var contactName by rememberSaveable { mutableStateOf("") }
     var contactPhone by rememberSaveable { mutableStateOf("") }
     var contactEmail by rememberSaveable { mutableStateOf("") }
+    var bankRegion by rememberSaveable { mutableStateOf(BankRegion.PAKISTAN) }
     var bankName by rememberSaveable { mutableStateOf("") }
-    var bankAccountTitle by rememberSaveable { mutableStateOf("") }
-    var bankAccountNumber by rememberSaveable { mutableStateOf("") }
+    var bankPayee by rememberSaveable { mutableStateOf("") }
+    var bankBic by rememberSaveable { mutableStateOf("") }
+    var bankUpi by rememberSaveable { mutableStateOf("") }
     var bankIban by rememberSaveable { mutableStateOf("") }
+    var bankAmount by rememberSaveable { mutableStateOf("") }
+    var bankPurpose by rememberSaveable { mutableStateOf("") }
     var emailAddress by rememberSaveable { mutableStateOf("") }
     var emailSubject by rememberSaveable { mutableStateOf("") }
     var emailBody by rememberSaveable { mutableStateOf("") }
@@ -193,6 +201,12 @@ fun GenerateScreen() {
                     leadingIcon = { Icon(Icons.Default.TextFields, null, modifier = Modifier.size(18.dp)) }
                 )
                 FilterChip(
+                    selected = selectedType == GenerateType.LINK,
+                    onClick = { selectedType = GenerateType.LINK },
+                    label = { Text(stringResource(R.string.qr_type_link), maxLines = 1) },
+                    leadingIcon = { Icon(Icons.Default.Link, null, modifier = Modifier.size(18.dp)) }
+                )
+                FilterChip(
                     selected = selectedType == GenerateType.WIFI,
                     onClick = { selectedType = GenerateType.WIFI },
                     label = { Text(stringResource(R.string.qr_type_wifi), maxLines = 1) },
@@ -264,6 +278,30 @@ fun GenerateScreen() {
                         }
                     )
                 }
+                GenerateType.LINK -> {
+                    OutlinedTextField(
+                        value = linkUrl,
+                        onValueChange = { linkUrl = it },
+                        label = { Text(stringResource(R.string.link_label)) },
+                        placeholder = { Text("example.com") },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        singleLine = true,
+                        keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
+                            keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri
+                        ),
+                        colors = fieldColors,
+                        trailingIcon = {
+                            IconButton(onClick = {
+                                clipboardManager.getText()?.text?.let { pasted ->
+                                    if (pasted.isNotEmpty()) linkUrl = pasted.trim()
+                                }
+                            }) {
+                                Icon(Icons.Default.ContentPaste, contentDescription = stringResource(R.string.paste_label))
+                            }
+                        }
+                    )
+                }
                 GenerateType.WIFI -> {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         OutlinedTextField(
@@ -325,42 +363,44 @@ fun GenerateScreen() {
                 }
                 GenerateType.BANK -> {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        OutlinedTextField(
-                            value = bankName,
-                            onValueChange = { bankName = it },
-                            label = { Text(stringResource(R.string.bank_name_label)) },
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            singleLine = true,
-                            colors = fieldColors
-                        )
-                        OutlinedTextField(
-                            value = bankAccountTitle,
-                            onValueChange = { bankAccountTitle = it },
-                            label = { Text(stringResource(R.string.bank_account_title_label)) },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            singleLine = true,
-                            colors = fieldColors
-                        )
-                        OutlinedTextField(
-                            value = bankAccountNumber,
-                            onValueChange = { bankAccountNumber = it },
-                            label = { Text(stringResource(R.string.bank_account_number_label)) },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            singleLine = true,
-                            colors = fieldColors
-                        )
-                        OutlinedTextField(
-                            value = bankIban,
-                            onValueChange = { bankIban = it },
-                            label = { Text(stringResource(R.string.bank_iban_label)) },
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(16.dp),
-                            singleLine = true,
-                            colors = fieldColors
-                        )
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            listOf(
+                                BankRegion.PAKISTAN to R.string.bank_region_pk,
+                                BankRegion.EUROPE to R.string.bank_region_eu,
+                                BankRegion.INDIA to R.string.bank_region_in
+                            ).forEach { (region, label) ->
+                                FilterChip(
+                                    selected = bankRegion == region,
+                                    onClick = { bankRegion = region },
+                                    label = { Text(stringResource(label), maxLines = 1) }
+                                )
+                            }
+                        }
+                        when (bankRegion) {
+                            BankRegion.PAKISTAN -> {
+                                BankTextField(bankIban, { bankIban = it.take(34) }, stringResource(R.string.bank_iban_label), fieldColors)
+                                BankTextField(bankName, { bankName = it.take(25) }, stringResource(R.string.bank_name_label), fieldColors)
+                                BankTextField(bankAmount, { bankAmount = it.take(10) }, stringResource(R.string.bank_amount_label), fieldColors, decimal = true)
+                                BankTextField(bankPurpose, { bankPurpose = it.take(30) }, stringResource(R.string.bank_purpose_label), fieldColors)
+                            }
+                            BankRegion.EUROPE -> {
+                                BankTextField(bankPayee, { bankPayee = it.take(70) }, stringResource(R.string.bank_payee_label), fieldColors)
+                                BankTextField(bankIban, { bankIban = it.take(34) }, stringResource(R.string.bank_iban_label), fieldColors)
+                                BankTextField(bankBic, { bankBic = it.take(11) }, stringResource(R.string.bank_bic_label), fieldColors)
+                                BankTextField(bankAmount, { bankAmount = it.take(10) }, stringResource(R.string.bank_amount_eur_label), fieldColors, decimal = true)
+                                BankTextField(bankPurpose, { bankPurpose = it.take(140) }, stringResource(R.string.bank_purpose_label), fieldColors)
+                            }
+                            BankRegion.INDIA -> {
+                                BankTextField(bankUpi, { bankUpi = it.take(100) }, stringResource(R.string.bank_upi_label), fieldColors)
+                                BankTextField(bankPayee, { bankPayee = it.take(70) }, stringResource(R.string.bank_payee_label), fieldColors)
+                                BankTextField(bankAmount, { bankAmount = it.take(10) }, stringResource(R.string.bank_amount_inr_label), fieldColors, decimal = true)
+                                BankTextField(bankPurpose, { bankPurpose = it.take(50) }, stringResource(R.string.bank_purpose_label), fieldColors)
+                            }
+                        }
                     }
                 }
                 GenerateType.EMAIL -> {
@@ -517,10 +557,26 @@ fun GenerateScreen() {
 
             // Generate Button
             val emptyFieldToast = stringResource(R.string.please_enter_some_text)
+            val invalidIbanMessage = stringResource(R.string.bank_invalid_iban)
+            val invalidAmountMessage = stringResource(R.string.bank_invalid_amount)
+            val invalidLinkMessage = stringResource(R.string.link_invalid)
+            val invalidAnyIbanMessage = stringResource(R.string.bank_invalid_iban_any)
+            val invalidUpiMessage = stringResource(R.string.bank_invalid_upi)
+            val invalidPayeeMessage = stringResource(R.string.bank_invalid_payee)
+            val invalidBicMessage = stringResource(R.string.bank_invalid_bic)
             Button(
                 onClick = {
+                    var errorMessage: String? = null
                     val content = when (selectedType) {
                         GenerateType.TEXT -> text
+                        GenerateType.LINK -> {
+                            val link = LinkQr.normalize(linkUrl)
+                            when {
+                                linkUrl.isBlank() -> ""
+                                link == null -> { errorMessage = invalidLinkMessage; "" }
+                                else -> link
+                            }
+                        }
                         GenerateType.WIFI -> {
                             if (wifiSsid.isBlank()) "" else {
                                 val enc = if (wifiOpenNetwork) "nopass" else "WPA"
@@ -540,8 +596,30 @@ fun GenerateScreen() {
                             }
                         }
                         GenerateType.BANK -> {
-                            if (bankName.isBlank() && bankAccountTitle.isBlank() && bankAccountNumber.isBlank() && bankIban.isBlank()) "" else {
-                                "BANKACCT:B:${escapeWifiField(bankName)};N:${escapeWifiField(bankAccountTitle)};A:${escapeWifiField(bankAccountNumber)};I:${escapeWifiField(bankIban)};;"
+                            val amount = PkP2pQr.cleanAmount(bankAmount)
+                            val amountBad = bankAmount.isNotBlank() && amount == null
+                            when (bankRegion) {
+                                BankRegion.PAKISTAN -> when {
+                                    bankIban.isBlank() -> ""
+                                    !PkP2pQr.isValidIban(bankIban) -> { errorMessage = invalidIbanMessage; "" }
+                                    amountBad -> { errorMessage = invalidAmountMessage; "" }
+                                    else -> PkP2pQr.build(bankIban, bankName, amount, bankPurpose)
+                                }
+                                BankRegion.EUROPE -> when {
+                                    bankPayee.isBlank() && bankIban.isBlank() -> ""
+                                    bankPayee.isBlank() -> { errorMessage = invalidPayeeMessage; "" }
+                                    !IbanUtil.isValid(bankIban) -> { errorMessage = invalidAnyIbanMessage; "" }
+                                    bankBic.isNotBlank() && !EpcQr.isValidBic(bankBic) -> { errorMessage = invalidBicMessage; "" }
+                                    amountBad -> { errorMessage = invalidAmountMessage; "" }
+                                    else -> EpcQr.build(bankPayee, bankIban, bankBic, amount, bankPurpose)
+                                }
+                                BankRegion.INDIA -> when {
+                                    bankUpi.isBlank() && bankPayee.isBlank() -> ""
+                                    !UpiQr.isValidVpa(bankUpi) -> { errorMessage = invalidUpiMessage; "" }
+                                    bankPayee.isBlank() -> { errorMessage = invalidPayeeMessage; "" }
+                                    amountBad -> { errorMessage = invalidAmountMessage; "" }
+                                    else -> UpiQr.build(bankUpi, bankPayee, amount, bankPurpose)
+                                }
                             }
                         }
                         GenerateType.EMAIL -> {
@@ -573,7 +651,7 @@ fun GenerateScreen() {
                         }
                     }
                     if (content.isNotBlank()) {
-                        qrBitmap = generateQRCodeBitmap(content, foregroundColor = qrColor)
+                        qrBitmap = generateQRCodeBitmap(content, foregroundColor = qrColor, rawUtf8 = selectedType == GenerateType.BANK && bankRegion == BankRegion.EUROPE)
                         // save generated content into history (non-blocking)
                         try {
                             coroutineScope.launch {
@@ -585,7 +663,7 @@ fun GenerateScreen() {
                             ReviewManager.maybePromptReview(it)
                         }
                     } else {
-                        Toast.makeText(context, emptyFieldToast, Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, errorMessage ?: emptyFieldToast, Toast.LENGTH_SHORT).show()
                     }
                 },
                 modifier = Modifier.fillMaxWidth().height(56.dp),
@@ -709,14 +787,34 @@ fun GenerateScreen() {
     }
 }
 
-fun generateQRCodeBitmap(text: String, size: Int = 512, foregroundColor: Int = android.graphics.Color.BLACK): Bitmap {
+/**
+ * Plain ASCII text is encoded without a character-set hint. Giving ZXing the UTF-8 hint adds an ECI
+ * marker to the QR code, which many bank and payment scanners do not handle. Text with other
+ * characters (Urdu, Arabic, accents, ...) still gets UTF-8 so it is preserved.
+ */
+fun qrEncodeHints(text: String): Map<EncodeHintType, Any> {
+    val hints = mutableMapOf<EncodeHintType, Any>(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M)
+    if (text.any { it.code > 0x7F }) hints[EncodeHintType.CHARACTER_SET] = "UTF-8"
+    return hints
+}
+
+/**
+ * [rawUtf8] writes the UTF-8 bytes of [text] straight into the code with no ECI marker, which is what
+ * the SEPA (EPC) QR standard expects for names such as "Müller".
+ */
+fun generateQRCodeBitmap(
+    text: String,
+    size: Int = 512,
+    foregroundColor: Int = android.graphics.Color.BLACK,
+    rawUtf8: Boolean = false
+): Bitmap {
     val writer = QRCodeWriter()
-    // Ensure QR encodes text using UTF-8 so languages like Urdu/Arabic and other special characters are preserved
-    val hints = mapOf(
-        EncodeHintType.CHARACTER_SET to "UTF-8",
-        EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M
-    )
-    val bitMatrix = writer.encode(text, BarcodeFormat.QR_CODE, size, size, hints)
+    val bitMatrix = if (rawUtf8) {
+        val bytesAsLatin1 = String(text.toByteArray(Charsets.UTF_8), Charsets.ISO_8859_1)
+        writer.encode(bytesAsLatin1, BarcodeFormat.QR_CODE, size, size, mapOf(EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M))
+    } else {
+        writer.encode(text, BarcodeFormat.QR_CODE, size, size, qrEncodeHints(text))
+    }
     val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
     for (x in 0 until size) {
         for (y in 0 until size) {
@@ -724,4 +822,26 @@ fun generateQRCodeBitmap(text: String, size: Int = 512, foregroundColor: Int = a
         }
     }
     return bmp
+}
+
+@Composable
+private fun BankTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    colors: androidx.compose.material3.TextFieldColors,
+    decimal: Boolean = false
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(16.dp),
+        singleLine = true,
+        keyboardOptions = if (decimal) androidx.compose.foundation.text.KeyboardOptions(
+            keyboardType = androidx.compose.ui.text.input.KeyboardType.Decimal
+        ) else androidx.compose.foundation.text.KeyboardOptions.Default,
+        colors = colors
+    )
 }

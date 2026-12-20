@@ -86,7 +86,7 @@
     <string name="bank_name_label">Banka adı</string>
     <string name="bank_account_title_label">Hesap sahibi</string>
     <string name="bank_account_number_label">Hesap numarası</string>
-    <string name="bank_iban_label">IBAN / şube kodu (isteğe bağlı)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">Banka hesabı</string>
     <string name="copy_account_details">Hesap bilgilerini kopyala</string>
     <string name="account_details_copied">Hesap bilgileri kopyalandı</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">Galeriye kaydedildi</string>
     <string name="sms_message_label">Mesaj (isteğe bağlı)</string>
     <string name="storage_permission_required">Görselleri kaydetmek için depolama izni gerekiyor</string>
+    <string name="bank_amount_label">Tutar, PKR (isteğe bağlı)</string>
+    <string name="bank_purpose_label">Amaç (isteğe bağlı)</string>
+    <string name="bank_invalid_iban">Geçerli bir Pakistan IBAN\'ı girin (24 karakter, PK ile başlar)</string>
+    <string name="bank_invalid_amount">Geçerli bir tutar girin, örneğin 1500 veya 1500.50</string>
+    <string name="qr_type_link">Bağlantı</string>
+    <string name="link_label">Web sitesi bağlantısı</string>
+    <string name="link_invalid">Geçerli bir web adresi girin, örneğin example.com</string>
+    <string name="bank_region_pk">Pakistan (Raast)</string>
+    <string name="bank_region_eu">Avrupa (SEPA)</string>
+    <string name="bank_region_in">Hindistan (UPI)</string>
+    <string name="bank_payee_label">Alıcı adı</string>
+    <string name="bank_bic_label">BIC (isteğe bağlı)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">UPI kimliği</string>
+    <string name="bank_amount_eur_label">EUR cinsinden tutar (isteğe bağlı)</string>
+    <string name="bank_amount_inr_label">INR cinsinden tutar (isteğe bağlı)</string>
+    <string name="bank_amount_short">Tutar</string>
+    <string name="bank_purpose_short">Amaç</string>
+    <string name="bank_invalid_iban_any">Geçerli bir IBAN girin</string>
+    <string name="bank_invalid_upi">Geçerli bir UPI kimliği girin, örneğin name@bank</string>
+    <string name="bank_invalid_payee">Parayı alacak kişi veya işletmenin adını girin</string>
+    <string name="bank_invalid_bic">BIC 8 veya 11 harf ya da rakamdan oluşmalıdır</string>
 </resources>
 

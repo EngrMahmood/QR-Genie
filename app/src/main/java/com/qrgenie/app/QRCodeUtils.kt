@@ -34,6 +34,13 @@ import com.google.zxing.PlanarYUVLuminanceSource
 import java.util.concurrent.atomic.AtomicInteger
 
 @OptIn(ExperimentalGetImage::class)
+/**
+ * True when a decoded QR text looks damaged by a wrong character set: it has U+FFFD replacement
+ * characters or a run of "??". A single "?" is normal (every web link with a query string has one),
+ * so it must not trigger the lossy fallback decoders.
+ */
+internal fun looksGarbled(text: String): Boolean = text.contains('\uFFFD') || text.contains("??")
+
 object QRCodeUtils {
 
     private const val TAG = "QRCodeUtils"
@@ -61,7 +68,7 @@ object QRCodeUtils {
             Log.d(TAG, "Gallery ML Kit result: ${mlResult ?: "<null>"}")
             // If ML Kit returned a result but it contains replacement characters (e.g. "?")
             // try a ZXing fallback decode with UTF-8 to preserve Arabic/Urdu and other special characters.
-            if (mlResult != null && mlResult.contains("?")) {
+            if (mlResult != null && looksGarbled(mlResult)) {
                 val zxing = decodeBitmapWithZXing(bitmap)
                 if (!zxing.isNullOrEmpty()) {
                     Log.d(TAG, "Gallery ZXing(Bitmap) succeeded: ${toCodePointsString(zxing)}")
@@ -96,7 +103,7 @@ object QRCodeUtils {
                     Log.d(TAG, "ML Kit result: ${result ?: "<null>"}")
                     // If ML Kit provided a possibly-garbled result (contains '?') or no result,
                     // attempt ZXing fallback on the camera frame bitmap to preserve UTF-8 text.
-                    if (result != null && !result.contains("?")) {
+                    if (result != null && !looksGarbled(result)) {
                         Log.d(TAG, "Using ML Kit result: ${toCodePointsString(result)}")
                         onDetected(result)
                     } else {
@@ -224,7 +231,7 @@ object QRCodeUtils {
             // If ZXing produced text but it contains replacement chars (e.g. '?'),
             // try decoding the raw bytes using UTF-8 and some other likely encodings
             val text = result.text
-            if (text != null && !text.contains("?")) return text
+            if (text != null && !looksGarbled(text)) return text
 
             val raw = result.rawBytes
             if (raw != null) {
@@ -232,7 +239,7 @@ object QRCodeUtils {
                 for (enc in encodings) {
                     try {
                         val s = String(raw, Charset.forName(enc))
-                        if (!s.contains("?")) {
+                        if (!looksGarbled(s)) {
                             // prefer a candidate that contains Arabic-script characters
                             if (containsArabicScript(s)) return s
                             // otherwise keep as a fallback
@@ -275,7 +282,7 @@ object QRCodeUtils {
             val result = reader.decode(binaryBitmap)
 
             val text = result.text
-            if (text != null && !text.contains("?")) return text
+            if (text != null && !looksGarbled(text)) return text
 
             val raw = result.rawBytes
             if (raw != null) {
@@ -283,7 +290,7 @@ object QRCodeUtils {
                 for (enc in encodings) {
                     try {
                         val s = String(raw, Charset.forName(enc))
-                        if (!s.contains("?")) {
+                        if (!looksGarbled(s)) {
                             if (containsArabicScript(s)) return s
                             return s
                         }

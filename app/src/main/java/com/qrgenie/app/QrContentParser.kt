@@ -11,7 +11,11 @@ sealed class QrContentType {
         val bankName: String?,
         val accountTitle: String?,
         val accountNumber: String?,
-        val iban: String?
+        val iban: String?,
+        val amount: String? = null,
+        val purpose: String? = null,
+        val upiId: String? = null,
+        val bic: String? = null
     ) : QrContentType()
     data class Binary(val text: String) : QrContentType()
     data class PlainText(val text: String) : QrContentType()
@@ -63,6 +67,16 @@ object QrContentParser {
     }
 
     private fun parseBankAccount(source: String): QrContentType.BankAccount? {
+        PkP2pQr.parse(source)?.let {
+            return QrContentType.BankAccount(it.bankName, null, null, it.iban, it.amount?.let { a -> "PKR $a" }, it.particulars)
+        }
+        EpcQr.parse(source)?.let {
+            return QrContentType.BankAccount(null, it.name, null, it.iban, it.amount?.let { a -> "EUR $a" }, it.remittance, null, it.bic)
+        }
+        UpiQr.parse(source)?.let {
+            return QrContentType.BankAccount(null, it.name, null, null, it.amount?.let { a -> "INR $a" }, it.note, it.vpa)
+        }
+        // Older QR Genie codes (before the SBP standard format)
         if (!source.startsWith("BANKACCT:", ignoreCase = true)) return null
         val bank = field(source, "B")
         val title = field(source, "N")

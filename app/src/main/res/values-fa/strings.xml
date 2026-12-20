@@ -86,7 +86,7 @@
     <string name="bank_name_label">نام بانک</string>
     <string name="bank_account_title_label">نام صاحب حساب</string>
     <string name="bank_account_number_label">شماره حساب</string>
-    <string name="bank_iban_label">شماره شبا / کد شعبه (اختیاری)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">حساب بانکی</string>
     <string name="copy_account_details">کپی اطلاعات حساب</string>
     <string name="account_details_copied">اطلاعات حساب کپی شد</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">در گالری ذخیره شد</string>
     <string name="sms_message_label">پیام (اختیاری)</string>
     <string name="storage_permission_required">برای ذخیره تصاویر، مجوز حافظه لازم است</string>
+    <string name="bank_amount_label">مبلغ به روپیه پاکستان (اختیاری)</string>
+    <string name="bank_purpose_label">هدف (اختیاری)</string>
+    <string name="bank_invalid_iban">یک IBAN معتبر پاکستانی وارد کنید (۲۴ نویسه، با PK شروع می‌شود)</string>
+    <string name="bank_invalid_amount">مبلغ معتبر وارد کنید، مثلاً 1500 یا 1500.50</string>
+    <string name="qr_type_link">پیوند</string>
+    <string name="link_label">پیوند وب‌سایت</string>
+    <string name="link_invalid">نشانی وب معتبر وارد کنید، مثلاً example.com</string>
+    <string name="bank_region_pk">پاکستان (Raast)</string>
+    <string name="bank_region_eu">اروپا (SEPA)</string>
+    <string name="bank_region_in">هند (UPI)</string>
+    <string name="bank_payee_label">نام دریافت‌کننده</string>
+    <string name="bank_bic_label">BIC (اختیاری)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">شناسه UPI</string>
+    <string name="bank_amount_eur_label">مبلغ به یورو (اختیاری)</string>
+    <string name="bank_amount_inr_label">مبلغ به روپیه هند (اختیاری)</string>
+    <string name="bank_amount_short">مبلغ</string>
+    <string name="bank_purpose_short">هدف</string>
+    <string name="bank_invalid_iban_any">یک IBAN معتبر وارد کنید</string>
+    <string name="bank_invalid_upi">یک شناسه UPI معتبر وارد کنید، مثلاً name@bank</string>
+    <string name="bank_invalid_payee">نام شخص یا شرکتی را که پول را دریافت می‌کند وارد کنید</string>
+    <string name="bank_invalid_bic">BIC باید ۸ یا ۱۱ حرف یا رقم باشد</string>
 </resources>
 

@@ -86,7 +86,7 @@
     <string name="bank_name_label">बैंक का नाम</string>
     <string name="bank_account_title_label">खाताधारक का नाम</string>
     <string name="bank_account_number_label">खाता नंबर</string>
-    <string name="bank_iban_label">IBAN / ब्रांच कोड (वैकल्पिक)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">बैंक खाता</string>
     <string name="copy_account_details">खाता विवरण कॉपी करें</string>
     <string name="account_details_copied">खाता विवरण कॉपी हो गया</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">गैलरी में सेव हो गया</string>
     <string name="sms_message_label">संदेश (वैकल्पिक)</string>
     <string name="storage_permission_required">इमेज सेव करने के लिए स्टोरेज अनुमति चाहिए</string>
+    <string name="bank_amount_label">राशि (PKR, वैकल्पिक)</string>
+    <string name="bank_purpose_label">उद्देश्य (वैकल्पिक)</string>
+    <string name="bank_invalid_iban">सही पाकिस्तानी IBAN दर्ज करें (24 अक्षर, PK से शुरू)</string>
+    <string name="bank_invalid_amount">सही राशि दर्ज करें, जैसे 1500 या 1500.50</string>
+    <string name="qr_type_link">लिंक</string>
+    <string name="link_label">वेबसाइट लिंक</string>
+    <string name="link_invalid">सही वेबसाइट पता दर्ज करें, जैसे example.com</string>
+    <string name="bank_region_pk">पाकिस्तान (Raast)</string>
+    <string name="bank_region_eu">यूरोप (SEPA)</string>
+    <string name="bank_region_in">भारत (UPI)</string>
+    <string name="bank_payee_label">प्राप्तकर्ता का नाम</string>
+    <string name="bank_bic_label">BIC (वैकल्पिक)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">UPI आईडी</string>
+    <string name="bank_amount_eur_label">यूरो में राशि (वैकल्पिक)</string>
+    <string name="bank_amount_inr_label">रुपये में राशि (वैकल्पिक)</string>
+    <string name="bank_amount_short">राशि</string>
+    <string name="bank_purpose_short">उद्देश्य</string>
+    <string name="bank_invalid_iban_any">सही IBAN दर्ज करें</string>
+    <string name="bank_invalid_upi">सही UPI आईडी दर्ज करें, जैसे name@bank</string>
+    <string name="bank_invalid_payee">पैसे पाने वाले व्यक्ति या कंपनी का नाम दर्ज करें</string>
+    <string name="bank_invalid_bic">BIC में 8 या 11 अक्षर या अंक होने चाहिए</string>
 </resources>
 

@@ -86,7 +86,7 @@
     <string name="bank_name_label">ব্যাংকের নাম</string>
     <string name="bank_account_title_label">অ্যাকাউন্টের নাম</string>
     <string name="bank_account_number_label">অ্যাকাউন্ট নম্বর</string>
-    <string name="bank_iban_label">IBAN / ব্রাঞ্চ কোড (ঐচ্ছিক)</string>
+    <string name="bank_iban_label">IBAN</string>
     <string name="bank_account_label">ব্যাংক অ্যাকাউন্ট</string>
     <string name="copy_account_details">অ্যাকাউন্টের বিবরণ কপি করুন</string>
     <string name="account_details_copied">অ্যাকাউন্টের বিবরণ কপি করা হয়েছে</string>
@@ -116,5 +116,27 @@
     <string name="saved_to_gallery_toast">গ্যালারিতে সেভ হয়েছে</string>
     <string name="sms_message_label">বার্তা (ঐচ্ছিক)</string>
     <string name="storage_permission_required">ছবি সেভ করতে স্টোরেজ অনুমতি প্রয়োজন</string>
+    <string name="bank_amount_label">পরিমাণ (পাকিস্তানি রুপি, ঐচ্ছিক)</string>
+    <string name="bank_purpose_label">উদ্দেশ্য (ঐচ্ছিক)</string>
+    <string name="bank_invalid_iban">একটি সঠিক পাকিস্তানি IBAN দিন (২৪ অক্ষর, PK দিয়ে শুরু)</string>
+    <string name="bank_invalid_amount">একটি সঠিক পরিমাণ দিন, যেমন 1500 বা 1500.50</string>
+    <string name="qr_type_link">লিংক</string>
+    <string name="link_label">ওয়েবসাইট লিংক</string>
+    <string name="link_invalid">একটি সঠিক ওয়েবসাইট ঠিকানা দিন, যেমন example.com</string>
+    <string name="bank_region_pk">পাকিস্তান (Raast)</string>
+    <string name="bank_region_eu">ইউরোপ (SEPA)</string>
+    <string name="bank_region_in">ভারত (UPI)</string>
+    <string name="bank_payee_label">প্রাপকের নাম</string>
+    <string name="bank_bic_label">BIC (ঐচ্ছিক)</string>
+    <string name="bank_bic_short">BIC</string>
+    <string name="bank_upi_label">UPI আইডি</string>
+    <string name="bank_amount_eur_label">ইউরোতে পরিমাণ (ঐচ্ছিক)</string>
+    <string name="bank_amount_inr_label">রুপিতে পরিমাণ (ঐচ্ছিক)</string>
+    <string name="bank_amount_short">পরিমাণ</string>
+    <string name="bank_purpose_short">উদ্দেশ্য</string>
+    <string name="bank_invalid_iban_any">একটি সঠিক IBAN দিন</string>
+    <string name="bank_invalid_upi">একটি সঠিক UPI আইডি দিন, যেমন name@bank</string>
+    <string name="bank_invalid_payee">যিনি বা যে প্রতিষ্ঠান টাকা পাবে তার নাম দিন</string>
+    <string name="bank_invalid_bic">BIC ৮ বা ১১টি অক্ষর বা সংখ্যার হতে হবে</string>
 </resources>
 

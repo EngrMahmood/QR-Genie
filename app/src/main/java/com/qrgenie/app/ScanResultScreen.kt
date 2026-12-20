@@ -226,8 +226,20 @@ fun ScanResultScreen(qrText: String) {
                                 if (!contentType.accountNumber.isNullOrBlank()) {
                                     BankDetailRow(stringResource(R.string.bank_account_number_label), contentType.accountNumber)
                                 }
+                                if (!contentType.upiId.isNullOrBlank()) {
+                                    BankDetailRow(stringResource(R.string.bank_upi_label), contentType.upiId)
+                                }
                                 if (!contentType.iban.isNullOrBlank()) {
                                     BankDetailRow(stringResource(R.string.bank_iban_label), contentType.iban)
+                                }
+                                if (!contentType.bic.isNullOrBlank()) {
+                                    BankDetailRow(stringResource(R.string.bank_bic_short), contentType.bic)
+                                }
+                                if (!contentType.amount.isNullOrBlank()) {
+                                    BankDetailRow(stringResource(R.string.bank_amount_short), contentType.amount)
+                                }
+                                if (!contentType.purpose.isNullOrBlank()) {
+                                    BankDetailRow(stringResource(R.string.bank_purpose_short), contentType.purpose)
                                 }
                             }
                         }
@@ -277,7 +289,11 @@ fun ScanResultScreen(qrText: String) {
                                     contentType.bankName?.takeIf { it.isNotBlank() },
                                     contentType.accountTitle?.takeIf { it.isNotBlank() },
                                     contentType.accountNumber?.takeIf { it.isNotBlank() },
-                                    contentType.iban?.takeIf { it.isNotBlank() }
+                                    contentType.upiId?.takeIf { it.isNotBlank() },
+                                    contentType.iban?.takeIf { it.isNotBlank() },
+                                    contentType.bic?.takeIf { it.isNotBlank() },
+                                    contentType.amount?.takeIf { it.isNotBlank() },
+                                    contentType.purpose?.takeIf { it.isNotBlank() }
                                 ).joinToString("\n")
                             } else qrText
                             clipboardManager.setText(AnnotatedString(copyText))
